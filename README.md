@@ -43,8 +43,8 @@ Please report issues with the Steam build, unit, wargear, model-quality setting 
 
 ## Credits
 
-- MrProhaMaster (Proha), original bionic-arm design through Iron Hands Forge.
-- Brother Tyron, Raukaan paint scheme used during testing.
+- LT Proharr Vrashk, original bionic-arm design through Iron Hands Forge.
+- Ancient Tyrron Kaelvor, Raukaan paint scheme used during testing and help with testing.
 - Reclusiarch Ferrum Æternum of Clan Raukaan, direction and field acceptance.
 - Mesh adaptation, installer development and verification were AI-assisted.
 
