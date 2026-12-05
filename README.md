@@ -2,7 +2,7 @@
 
 > The flesh is weak.
 
-An unofficial Iron Hands visual conversion for Warhammer 40,000: Dawn of War IV, developed for the brothers of Clan Raukaan. Bionic limbs, fitted weapon grips and a consistent mechanical appearance across the supported squads and their wargear upgrades.
+An unofficial Iron Hands visual conversion for Warhammer 40,000: Dawn of War IV, developed by the brothers of Clan Raukaan command. Bionic limbs, fitted weapon grips and a consistent mechanical appearance across the supported squads and their wargear upgrades.
 
 ## Releases
 
