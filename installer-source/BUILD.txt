@@ -1,0 +1,6 @@
+The installer uses Go and the four vendored LZ4 1.9.4 source files. The patch digests are pinned in patches.go.
+
+On the target x86-64 platform, use Go 1.25 and a compatible C compiler. From this folder run:
+  CGO_ENABLED=1 go build -trimpath -o FerrumReclamation .
+
+On Windows set CGO_ENABLED=1 and use MinGW-w64 GCC as CC. The release Linux executable statically links musl and the Windows executable uses MinGW-w64. Keep patches/ beside the executable.
