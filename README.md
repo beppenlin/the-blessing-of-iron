@@ -1,53 +1,57 @@
-# The Blessing of Iron
+# The Blessing of Iron v1.0.0
 
 > The flesh is weak.
 
-An unofficial Iron Hands visual conversion for Warhammer 40,000: Dawn of War IV, developed by the brothers of Clan Raukaan command. Bionic limbs, fitted weapon grips and a consistent mechanical appearance across the supported squads and their wargear upgrades.
+An unofficial Iron Hands cosmetic conversion for Warhammer 40,000: Dawn of War IV, developed by the brothers of Clan Raukaan command for all brothers of the Tenth. It brings bionic limbs, fitted weapon grips, and a consistent mechanical appearance to nine Space Marine unit families.
 
-## Releases
+**226 accepted mesh modifications · Dawn of War IV Steam build 27209568 · Cosmetic changes only**
 
-**[Official releases](https://github.com/beppenlin/the-blessing-of-iron/releases)**
+[Download v1.0.0](https://github.com/beppenlin/the-blessing-of-iron/releases/tag/v1.0.0) · [SHA-256 checksum](https://github.com/beppenlin/the-blessing-of-iron/releases/download/v1.0.0/The-Blessing-of-Iron-v1.0.0.zip.sha256) · [Installation and restoration](INSTALL.md)
 
-This is the maintainer-controlled distribution repository. Preview builds are cumulative; each new release contains the previous accepted units. Nexus Mods is planned for the polished public releases.
+## Supported units
 
-RC5 is the first planned GitHub preview. It targets Steam build **27144697**. The download is being prepared; use the Releases page for published versions.
+| Unit family | Supported configurations |
+| --- | --- |
+| Intercessors | Standard, auto and stalker bolt rifles, auxiliary grenade launcher combinations, and Sergeant melee kits |
+| Eradicators | Standard and heavy melta rifles, line and Sergeant |
+| Assault Intercessors (foot) | Line and Sergeant, including supported chainsword, thunder hammer and power sword kits |
+| Assault Intercessors (jump pack) | Line and Sergeant, including supported chainsword, thunder hammer and power sword kits |
+| Infiltrators | Bolt carbine, line and Sergeant |
+| Eliminators | Bolt Sniper and Las Fusil line and Sergeant, plus the Instigator Carbine Sergeant |
+| Bladeguard Veterans | Line and Sergeant, with the power sword or heavy bolt pistol and native storm shield |
+| Terminator infantry | Standard storm bolter, Sergeant, heavy flamer and assault cannon |
+| Standard Outriders | Line and Sergeant across LOD0–LOD5, with the native motorcycle and accepted handlebar and chainsword grips |
 
-### Current coverage (RC5)
+Balance, gameplay rules, and native animations are unchanged. Your Army Painter scheme supplies the colours.
 
-- **Intercessors:** standard, auto and stalker bolt rifles, auxiliary grenade launcher combinations and Sergeant melee kits.
-- **Eradicators:** standard and heavy melta rifles, including Sergeants.
-- **Assault Intercessors:** foot and jump-pack models, including Sergeants with chainsword, thunder hammer or power sword kits.
+## Install, check, or restore
 
-124 modified meshes. All eight Assault model families cover LOD0–LOD5. Previously accepted Intercessor and Eradicator models are retained. The standard bolt-rifle Intercessors use native explicit LOD2 meshes, which the default gameplay selector bypasses. No gameplay or balance changes. Your Painter scheme supplies the colours.
+Close Dawn of War IV and allow Steam to finish any updates. Download the ZIP and its checksum, verify the ZIP, then extract the full archive. Keep `patches/` beside the installer.
 
-## Install / update
+- **Windows x64:** open `FerrumReclamation-Windows.exe`.
+- **Linux / Proton x64:** run `bash Iron-Hands.sh` from the extracted folder.
+- Choose **1** to install or upgrade, **2** to check status, or **3** to restore the six original Steam bundles. Keep the installer’s backup folder.
 
-1. Close Dawn of War IV and let Steam finish updating.
-2. Download the compatible release ZIP from Releases and extract the entire archive. Keep the patches folder beside the installer.
-3. **Windows x64:** open `FerrumReclamation-Windows.exe`. **Linux / Proton x64:** run `bash Iron-Hands.sh` in the extracted folder.
-4. Choose **1** to install or upgrade. Wait for the installer to report all six bundles installed, then launch the game normally.
+The RC10 baseline passed Linux/Proton inspection in Army Painter and ordinary skirmish with cutscene-quality models disabled. The Windows installer was verified under Wine. Native Windows gameplay and multiplayer remain unverified.
 
-No separate mod manager, Forge, Python or Unity installation is required. A compatible prior release does not need to be removed first.
+The ZIP contains stock-dependent patches, source for the shipping installer, and third-party software notices. Installation requires the supported Steam base files and can run offline.
 
-To check the installation, choose **2**. To return to the original game models, close the game and choose **3**. Keep the original backup directory. Full instructions are in the ZIP.
+## Ferrum Doctrine
 
-## File integrity and transparency
-
-Download only from this repository's Releases page rather than third-party reuploads. Each release has a SHA-256 checksum. Compare the downloaded ZIP against the corresponding checksum before running it.
-
-The installer source and third-party software notices are available here for inspection. The ZIP contains stock-dependent patches, not complete game bundles. The installer checks the game build, catalogue and target file hashes, preserves original backups and verifies its output. It does not need an internet connection to apply the local patches.
-
-RC5 passed 29 Linux installer checks and 13 Windows installer commands under Wine on isolated copies of the game files, plus owner-reported skirmish acceptance on Linux/Proton. Native Windows gameplay and multiplayer remain unverified. Checksums establish file identity, not a guarantee of malware-free software.
-
-Please report issues with the Steam build, unit, wargear, model-quality setting and a screenshot if possible.
+1. Native anatomy first.
+2. Native grip first.
+3. Accepted geometry is immutable.
+4. Runtime evidence outranks offline assumptions.
+5. Surgical corrections only.
+6. Recognise diminishing returns.
 
 ## Credits
 
-- LT Proharr Vrashk, original bionic-arm design through Iron Hands Forge.
-- Ancient Tyrron Kaelvor, Raukaan paint scheme used during testing and help with testing.
-- Reclusiarch Ferrum Æternum of Clan Raukaan, direction and field acceptance.
+- **LT Proharr Vrashk** — original bionic-arm design through Iron Hands Forge and diagnosis of the Outrider arm architecture.
+- **Ancient Tyrron Kaelvor** — Raukaan paint scheme and testing.
+- **Reclusiarch Ferrum Æternum of Clan Raukaan** — direction and field acceptance.
 - Mesh adaptation, installer development and verification were AI-assisted.
 
-Unofficial fan modification; not affiliated with or endorsed by Games Workshop, King Art or the game's publishers. All third-party assets and trademarks remain subject to their respective rights. Software notices apply to their respective components; this repository does not grant a blanket licence to redistribute game-derived assets.
+This is an unofficial fan modification. Third-party assets and trademarks remain subject to their respective rights. Software notices apply to their respective components.
 
 **For Medusa. For the Gorgon. For the Tenth.**
