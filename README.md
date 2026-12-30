@@ -1,8 +1,10 @@
-# The Blessing of Iron v1.1.1-rc3 · Intercessor Sergeant weapon alignment
+# The Blessing of Iron v1.1.1 · Dawn of War IV Patch 2
 
-The regular Intercessor Sergeant carries his thunder hammer and power sword at the original downward angle. Both use the fitted bionic left hand.
+An unofficial Iron Hands visual mod for Dawn of War IV. This release adds Patch 2 compatibility and corrects the regular Intercessor Sergeant’s bionic grip and weapon angles for the power sword and thunder hammer.
 
-Patch 2 release candidate for Steam build 27447005. Later builds must match the same game data. See [installation and recovery](INSTALL.md) and [verification scope](RELEASE-NOTES.md).
+**[Download v1.1.1](https://github.com/beppenlin/the-blessing-of-iron/releases/tag/v1.1.1)** · [Installation and recovery](INSTALL.md) · [Release notes](RELEASE-NOTES.md)
+
+For Windows x64 and Linux/Proton x64 on Steam build **27447005**. Download the named ZIP under **Assets** and its matching checksum. Players already running v1.1.1-rc3 have the same nine game patches and can keep their installation.
 
 ## Supported units
 

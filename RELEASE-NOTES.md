@@ -1,11 +1,19 @@
-# The Blessing of Iron v1.1.1-rc3 · Patch 2
+# The Blessing of Iron v1.1.1 · Dawn of War IV Patch 2
 
-This candidate corrects the regular Intercessor Sergeant’s thunder hammer and power sword across all six detail levels. The fitted hand and handle turn together at the wrist. The hammer head and sword guard follow the original roll and downward pitch, with a small outward turn for knee clearance.
+This release supports Steam build **27447005** on Windows x64 and Linux/Proton x64.
 
-The twelve affected models retain their regular armour, right arm and ranged weapons. The Gorgon materials and Army Painter patches are unchanged. Both previous Patch 2 candidates can upgrade directly. Keep the original backups and use the RC3 installer for recovery.
+## Changes since v1.1.0
 
-## Field trial
+- The regular Intercessor Sergeant’s bionic left hand now grips the power sword and thunder hammer correctly. The sword guard and hammer head follow the original roll and downward angle, with a slight outward turn for knee clearance. Both loadouts are corrected at all six detail levels.
+- The Army Painter update preserves the 109 objects added and nine objects changed in Patch 2. Gorgon materials, gameplay rules and native animations are unchanged.
+- The installer checks the two game catalogue files and nine affected bundles. A later build number alone triggers a warning. Unknown game data still blocks installation.
 
-Inspect Intercessor 8/9 and 9/9 in Army Painter. Compare both front and side views, then watch the wrist, blade trail and hammer impacts in single-player. Check the right swing past the leg and pistol arm at different zoom levels.
+## Moving from the pre-release
 
-This is a test build for Steam build 27447005. Native Windows gameplay and multiplayer still need field testing.
+All nine game patches are byte-for-byte identical to v1.1.1-rc3. RC3 players can keep their installation. RC1 and RC2 players can upgrade directly. See [installation and recovery](INSTALL.md).
+
+## Verification and known limits
+
+The corrected power sword and thunder hammer were visually checked in Army Painter on Linux/Proton. On the regular Intercessor, look for the sword at **8/9** and the hammer at **9/9**. The right swing can still clip the leg in some frames, also seen in the original models. Multiplayer and later Steam builds remain unverified.
+
+**For Medusa. For the Gorgon. For the Tenth.**

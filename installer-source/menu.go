@@ -10,7 +10,7 @@ import (
 func menu() {
 	input := bufio.NewScanner(os.Stdin)
 	game := ""
-	fmt.Println("The Blessing of Iron v1.1.1-rc3 - Intercessor Sergeant weapon alignment")
+	fmt.Println("The Blessing of Iron v1.1.1 - Intercessor Sergeant weapon alignment fix")
 	fmt.Println("Dawn of War IV  |  Patch 2 reference build", referenceBuild)
 	for {
 		fmt.Print("\n1  Install / upgrade The Blessing of Iron\n2  Show installed status\n3  Restore original game assets\n4  Choose game folder\n0  Exit\n\nChoice: ")
