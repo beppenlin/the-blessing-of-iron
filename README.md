@@ -1,4 +1,6 @@
-# The Blessing of Iron v1.1.1-rc1 · Gorgon Terminators
+# The Blessing of Iron v1.1.1-rc3 · Intercessor Sergeant weapon alignment
+
+The regular Intercessor Sergeant carries his thunder hammer and power sword at the original downward angle. Both use the fitted bionic left hand.
 
 Patch 2 release candidate for Steam build 27447005. Later builds must match the same game data. See [installation and recovery](INSTALL.md) and [verification scope](RELEASE-NOTES.md).
 

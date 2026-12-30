@@ -21,15 +21,35 @@ const painterFilename = "0c13b65c4922bf6fd75c900b87bd82dd.bundle"
 type meshAsset struct{ level, filename, native, modded string }
 
 var meshAssets = []meshAsset{
-	{"LOD0", "439d32b70a82cfc5df28961e46c86322.bundle", "2bb97dd42cb9022f06f0c082c5eb2a474d421eefd84d8bf1c870d97425494cec", "3f8efa72965b8178c62a191579e23bb71c85ca9f7dbe58ee3f98215023d5fa40"},
-	{"LOD1", "e44458fb0cc6b4933aa1d08b73346e24.bundle", "37d09703dd9b34d61f0d320ff76f9f330165f9962d3d80c3d831a4672b8f7e2b", "34b31cdb55c3249c88150435e93e126fbf714867f26bc9a1fdffafca3ff1518a"},
-	{"LOD2", "4b9394dde30957e08ad8512923ccc6de.bundle", "a799d68c965860feb4d46f51b7cc95845fa2ccc69369b3d436b9c5b372d97929", "5bd7f3e65811b028bcdbe94bf780fb05c01cd6c4618d861ce361f2c4a743fa81"},
-	{"LOD3", "afbf0bd2d6ff7273654920eda65b5cb8.bundle", "508dc0a09d338755f540fcaaf58ee57f52b2893289cc1d705bd3f85c8a1116d4", "4ea2a452c3b76ae3497ba5b5364cd4a2d66c1aea7178e9e7d4815380ceac2e0e"},
-	{"LOD4", "122e7c32307a6d15860247e00ac38c91.bundle", "12ae775b6ccdaa34bd9434a37a8f271e5c21f754cfbc7d8f8f0b6178b7ab9ae4", "a17705cd8c8a57cdfdd6694de5d84633c864b6a98d0e4441a3939397b6233f9c"},
-	{"LOD5", "679c1773fe5832dae1e100048ed2922a.bundle", "a527b0236a1987a3128fb8b4af5fbbf36ebf77bcc347860ff7e364cfdc11ecdc", "147c28a6888fe46e9b5a561ada95029202c538e60082a0162437cb9f4c890df1"},
+	{"LOD0", "439d32b70a82cfc5df28961e46c86322.bundle", "2bb97dd42cb9022f06f0c082c5eb2a474d421eefd84d8bf1c870d97425494cec", "09623eca138c4763500ea58ff8238f3006104b1044d4e5f725f3241612f77a5d"},
+	{"LOD1", "e44458fb0cc6b4933aa1d08b73346e24.bundle", "37d09703dd9b34d61f0d320ff76f9f330165f9962d3d80c3d831a4672b8f7e2b", "a4bde3a2a725323f1131a645d021594327de10c2956c8d1a21b045edf8fa2c86"},
+	{"LOD2", "4b9394dde30957e08ad8512923ccc6de.bundle", "a799d68c965860feb4d46f51b7cc95845fa2ccc69369b3d436b9c5b372d97929", "dcad06b5eb444792b9c55b8e194960e8974b0123f6ab4457a29797a8ab564322"},
+	{"LOD3", "afbf0bd2d6ff7273654920eda65b5cb8.bundle", "508dc0a09d338755f540fcaaf58ee57f52b2893289cc1d705bd3f85c8a1116d4", "93e2b58ee8cef39fbc9e7db4b19c27df1747091ba8c665a586336119bd151600"},
+	{"LOD4", "122e7c32307a6d15860247e00ac38c91.bundle", "12ae775b6ccdaa34bd9434a37a8f271e5c21f754cfbc7d8f8f0b6178b7ab9ae4", "8d427e5fee3e2ce14e12cae8b7a2c4da5ab651eb9bb546257710944ee8d8bb7c"},
+	{"LOD5", "679c1773fe5832dae1e100048ed2922a.bundle", "a527b0236a1987a3128fb8b4af5fbbf36ebf77bcc347860ff7e364cfdc11ecdc", "e4480f849521e07375074259bd35f8d1ffdd37b8fd0a54197f30ead0ce0b24b9"},
 	{"GorgonNear", "736ccc4ce9a25378f09ff279cbab993a.bundle", "fbe7bd019ab1c6f87b52a3d83076dc8c0f4120ff808ade615c42b4ebc4810eec", "fb33891721549e962c217a2102f12818df429389f03b8b77c132143e25889936"},
 	{"GorgonFar", "b7d7e42ce965b001a1a74e07d79a84f5.bundle", "d835b66f9df18cc7a3e075bb4c304a9678887f288d068df5f078803c88d3d14c", "0921321e614c540c27c308271387dfc20ae52193bbc322108982583d9261f099"},
 	{"GorgonPainter", painterFilename, "11d96ed5b66c1aef729ff41da93417826bed1b3b076f0820c59b889e6d479244", "9504b6b29fa56711996f0c7f0c2c1bd8d1b322c2ad8368b63b49081491a6af2b"},
+}
+
+// The six shared v1.1.0 and v1.1.1-rc1 models can be upgraded with verified originals.
+var beforeGripFix = map[string]string{
+	"LOD0": "3f8efa72965b8178c62a191579e23bb71c85ca9f7dbe58ee3f98215023d5fa40",
+	"LOD1": "34b31cdb55c3249c88150435e93e126fbf714867f26bc9a1fdffafca3ff1518a",
+	"LOD2": "5bd7f3e65811b028bcdbe94bf780fb05c01cd6c4618d861ce361f2c4a743fa81",
+	"LOD3": "4ea2a452c3b76ae3497ba5b5364cd4a2d66c1aea7178e9e7d4815380ceac2e0e",
+	"LOD4": "a17705cd8c8a57cdfdd6694de5d84633c864b6a98d0e4441a3939397b6233f9c",
+	"LOD5": "147c28a6888fe46e9b5a561ada95029202c538e60082a0162437cb9f4c890df1",
+}
+
+// Private RC2 used the fitted hand with the original Assault orientation.
+var beforeAngleFix = map[string]string{
+	"LOD0": "242147030bde23d31964cc5ae7da8e26f845137396a6be00ac7eed7cf31b35e8",
+	"LOD1": "ecedfdab453a9862ae19c60859edd83eae02f18269159047b60edc7c7d07023f",
+	"LOD2": "29ce9415b7a9a85c210251d591b900b8e4adfdd274fa96fbaf165fb58024a486",
+	"LOD3": "b4ef40cfdc475b117c198fb13966a705b87c86e70b5bff4cbb030df6e2d8cc2a",
+	"LOD4": "d8a9e6eba45cbc0315eb4fc3fa2fbf6dadfb5be14a0282dada21d1d061b9d0fe",
+	"LOD5": "31f60d5446d94a32b68c61f3174e16cc6d59386722cad2f8173cbbf4d514ef85",
 }
 
 var v100Assets = map[string]string{
@@ -208,7 +228,7 @@ func inspectAssets(base, build string) ([]string, error) {
 		if err != nil {
 			return nil, err
 		}
-		if h != a.native && h != a.modded && h != v100Assets[a.level] && h != rc1Assets[a.level] && h != rc3Assets[a.level] && h != rc4Assets[a.level] && h != rc5Assets[a.level] && h != rc6Assets[a.level] && h != rc7Assets[a.level] && h != rc8Assets[a.level] && h != rc9Assets[a.level] {
+		if h != a.native && h != a.modded && h != beforeAngleFix[a.level] && h != beforeGripFix[a.level] && h != v100Assets[a.level] && h != rc1Assets[a.level] && h != rc3Assets[a.level] && h != rc4Assets[a.level] && h != rc5Assets[a.level] && h != rc6Assets[a.level] && h != rc7Assets[a.level] && h != rc8Assets[a.level] && h != rc9Assets[a.level] {
 			return nil, fmt.Errorf("Unrecognized %s bundle, SHA-256 %s. Restore this file to the supported original before using this package.", a.level, h)
 		}
 		state[i] = h
@@ -220,7 +240,7 @@ func inspectAssets(base, build string) ([]string, error) {
 }
 
 func printStatus(state []string) {
-	installed, original, predecessor := 0, 0, 0
+	installed, original, predecessor, previousMeshes, rc2Meshes := 0, 0, 0, 0, 0
 	for i, a := range meshAssets {
 		label := "Earlier recognized release"
 		switch {
@@ -233,6 +253,12 @@ func printStatus(state []string) {
 		case state[i] == a.modded:
 			label = "Installed"
 			installed++
+		case state[i] == beforeAngleFix[a.level]:
+			label = "RC2 model (upgrade available)"
+			rc2Meshes++
+		case state[i] == beforeGripFix[a.level]:
+			label = "Earlier model (upgrade available)"
+			previousMeshes++
 		case state[i] == v100Assets[a.level]:
 			label = "v1.0.0 (upgrade available)"
 			predecessor++
@@ -245,6 +271,10 @@ func printStatus(state []string) {
 		summary = "Installed"
 	case original == len(meshAssets):
 		summary = "Original"
+	case rc2Meshes == len(beforeAngleFix) && installed+rc2Meshes == len(meshAssets):
+		summary = "v1.1.1-rc2 (upgrade available)"
+	case previousMeshes == len(beforeGripFix) && installed+previousMeshes == len(meshAssets):
+		summary = "v1.1.1-rc1 (upgrade available)"
 	case predecessor == len(meshAssets):
 		summary = "v1.0.0 (upgrade available)"
 	}
