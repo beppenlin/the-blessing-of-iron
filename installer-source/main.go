@@ -11,17 +11,34 @@ import (
 	"path/filepath"
 )
 
-const catalogueSHA = "788e2550ef6c96818a9b69184fb498011bdd791b373d0cea7f8574220c413a4f"
+// The backup namespace identifies stock bytes and stays fixed on compatible hotfixes.
+const referenceBuild = "27447005"
+const catalogueSHA = "801d14ffbcd79f026d674a36d74070871fe2d971ea0d26e85564c9c37f769681"
+const catalogueVersionSHA = "725dc488a45ed4ea412bbfef77fd6b4490590a997cbfe7579a4dc164f05d3e66"
+
+const painterFilename = "0c13b65c4922bf6fd75c900b87bd82dd.bundle"
 
 type meshAsset struct{ level, filename, native, modded string }
 
 var meshAssets = []meshAsset{
-	{"LOD0", "439d32b70a82cfc5df28961e46c86322.bundle", "2bb97dd42cb9022f06f0c082c5eb2a474d421eefd84d8bf1c870d97425494cec", "9b2a205f8c0ff1a9a9c8889831477c91287553dac6a2a130e315f4fd2d10c28f"},
-	{"LOD1", "e44458fb0cc6b4933aa1d08b73346e24.bundle", "37d09703dd9b34d61f0d320ff76f9f330165f9962d3d80c3d831a4672b8f7e2b", "b43bcca14f16e2e24e826d8a993ad5c99c4375f136f915e644c0ce551bb86025"},
-	{"LOD2", "4b9394dde30957e08ad8512923ccc6de.bundle", "a799d68c965860feb4d46f51b7cc95845fa2ccc69369b3d436b9c5b372d97929", "43f01ef566057051fb9d8c48c9c0122981ce7cf2c63f6bbd64f344f83be33df6"},
-	{"LOD3", "afbf0bd2d6ff7273654920eda65b5cb8.bundle", "508dc0a09d338755f540fcaaf58ee57f52b2893289cc1d705bd3f85c8a1116d4", "0157dcc67bc246185b80b1d0e25cdb68a329f5595e0f86ebce3fde2bc235c079"},
-	{"LOD4", "122e7c32307a6d15860247e00ac38c91.bundle", "12ae775b6ccdaa34bd9434a37a8f271e5c21f754cfbc7d8f8f0b6178b7ab9ae4", "d509efa73fa18d340b6f15042b8143d03e0330152af0cfaaa3d7abba94695203"},
-	{"LOD5", "679c1773fe5832dae1e100048ed2922a.bundle", "a527b0236a1987a3128fb8b4af5fbbf36ebf77bcc347860ff7e364cfdc11ecdc", "51a098f363c2cca355d12f9453d57bed61375fc10aae9ec100f16d53cbb4fa1f"},
+	{"LOD0", "439d32b70a82cfc5df28961e46c86322.bundle", "2bb97dd42cb9022f06f0c082c5eb2a474d421eefd84d8bf1c870d97425494cec", "3f8efa72965b8178c62a191579e23bb71c85ca9f7dbe58ee3f98215023d5fa40"},
+	{"LOD1", "e44458fb0cc6b4933aa1d08b73346e24.bundle", "37d09703dd9b34d61f0d320ff76f9f330165f9962d3d80c3d831a4672b8f7e2b", "34b31cdb55c3249c88150435e93e126fbf714867f26bc9a1fdffafca3ff1518a"},
+	{"LOD2", "4b9394dde30957e08ad8512923ccc6de.bundle", "a799d68c965860feb4d46f51b7cc95845fa2ccc69369b3d436b9c5b372d97929", "5bd7f3e65811b028bcdbe94bf780fb05c01cd6c4618d861ce361f2c4a743fa81"},
+	{"LOD3", "afbf0bd2d6ff7273654920eda65b5cb8.bundle", "508dc0a09d338755f540fcaaf58ee57f52b2893289cc1d705bd3f85c8a1116d4", "4ea2a452c3b76ae3497ba5b5364cd4a2d66c1aea7178e9e7d4815380ceac2e0e"},
+	{"LOD4", "122e7c32307a6d15860247e00ac38c91.bundle", "12ae775b6ccdaa34bd9434a37a8f271e5c21f754cfbc7d8f8f0b6178b7ab9ae4", "a17705cd8c8a57cdfdd6694de5d84633c864b6a98d0e4441a3939397b6233f9c"},
+	{"LOD5", "679c1773fe5832dae1e100048ed2922a.bundle", "a527b0236a1987a3128fb8b4af5fbbf36ebf77bcc347860ff7e364cfdc11ecdc", "147c28a6888fe46e9b5a561ada95029202c538e60082a0162437cb9f4c890df1"},
+	{"GorgonNear", "736ccc4ce9a25378f09ff279cbab993a.bundle", "fbe7bd019ab1c6f87b52a3d83076dc8c0f4120ff808ade615c42b4ebc4810eec", "fb33891721549e962c217a2102f12818df429389f03b8b77c132143e25889936"},
+	{"GorgonFar", "b7d7e42ce965b001a1a74e07d79a84f5.bundle", "d835b66f9df18cc7a3e075bb4c304a9678887f288d068df5f078803c88d3d14c", "0921321e614c540c27c308271387dfc20ae52193bbc322108982583d9261f099"},
+	{"GorgonPainter", painterFilename, "11d96ed5b66c1aef729ff41da93417826bed1b3b076f0820c59b889e6d479244", "9504b6b29fa56711996f0c7f0c2c1bd8d1b322c2ad8368b63b49081491a6af2b"},
+}
+
+var v100Assets = map[string]string{
+	"LOD0": "64f0e71e0cca69726edbfb13740171d6c3fd43970f81dd1f19f185c56ae32811",
+	"LOD1": "50efb34f425e643fc691ab367a358045828826cf312b43adc1650f506dbfe469",
+	"LOD2": "d527f0f7e55dfb5d3f13d50d15c023fdeac19ed5c89d6b585905a33499b85ecb",
+	"LOD3": "8c8ecd84e89106e9560acdd9281b7be965eb9c9f62dfce4429087cd8d5c7e356",
+	"LOD4": "b5bb946902e44256acf531a78dc5f40021d9dcce0655288156ce52e8bb95e4b3",
+	"LOD5": "0ee979e7241023f5e4adeaf5d595642c51bb2dc9c6e6e4a57fa2ead8349b58d3",
 }
 
 var rc1Assets = map[string]string{
@@ -48,6 +65,51 @@ var rc4Assets = map[string]string{
 	"LOD3": "b61e583e1bb4f0896f93f530c713860debffe32b4492287e8d5a0937caae605d",
 	"LOD4": "a70a323da7d108fc7b930943bbf0aa7b6a78599508eb703d17d58d1b9f39ddf0",
 	"LOD5": "9e1c67dbf2bc590fdb9720d91d4042f76dbca2819a68547806a2465fff6b9296",
+}
+
+var rc5Assets = map[string]string{
+	"LOD0": "9b2a205f8c0ff1a9a9c8889831477c91287553dac6a2a130e315f4fd2d10c28f",
+	"LOD1": "b43bcca14f16e2e24e826d8a993ad5c99c4375f136f915e644c0ce551bb86025",
+	"LOD2": "43f01ef566057051fb9d8c48c9c0122981ce7cf2c63f6bbd64f344f83be33df6",
+	"LOD3": "0157dcc67bc246185b80b1d0e25cdb68a329f5595e0f86ebce3fde2bc235c079",
+	"LOD4": "d509efa73fa18d340b6f15042b8143d03e0330152af0cfaaa3d7abba94695203",
+	"LOD5": "51a098f363c2cca355d12f9453d57bed61375fc10aae9ec100f16d53cbb4fa1f",
+}
+
+var rc6Assets = map[string]string{
+	"LOD0": "596b244bc8a34a6c2dd1e0b85795d470e1632a53dae798a3c7fb8628fe618d0f",
+	"LOD1": "0245a7d0749aacae3a67d64f2765c31b0e7427ba94abc331a906805bde703dcc",
+	"LOD2": "444b32f1b232d2af08efacd47fb683c399c8a452787b4f6e4fab4c1c5a7f8d83",
+	"LOD3": "1193e3d6aedbe3daefdae531f334a1ae5d070ed601070329fd594fa82c894e2e",
+	"LOD4": "cd29d93116c365a2a72cb3b00fbc37cc30833e94c21d2baa95bf92ae8fc12fd4",
+	"LOD5": "14c5a1f02ed7b496f0a85a3bfa2d7f284f9f6c997e25fc101173c11ad3719fc8",
+}
+
+var rc7Assets = map[string]string{
+	"LOD0": "33bc79a7c6cd412b304b8a33a233546bc1e96debea6a976c3397366f9c41ac23",
+	"LOD1": "389b4da89463735c0d0d53d244a817afc0b34b8fa3714b1fccccf2954c50378b",
+	"LOD2": "022d7d24d6e14747279b9f217b5b0a5f265d8d0b860ad4c0e5d10c981292c0fe",
+	"LOD3": "d53d7e2f0714c7864b8de3dfcb05a78a7cc8b46c0d7e94ad34734db2d026855f",
+	"LOD4": "5b8650dfd237cbfbc083e770c69f07a9232a0af4b190bcbcbf4166f06438b05b",
+	"LOD5": "5d548597aa24ef41889bba009cf218bf88131ce0f43f10058e1821bcf595092e",
+}
+
+var rc8Assets = map[string]string{
+	"LOD0": "bc623de564751b7e07ce2c1744e8398fb1d2c5f13e1ead1d3af2594af2dbbb58",
+	"LOD1": "8f12607e0f25ee844a5079c5fea461fe7be9c17d41f0441164b9b95ca8e508f1",
+	"LOD2": "90ebeb00aa539c8dbdc18b1f46b5e0ca892c49242e9d01fdbb0800b49640d36d",
+	"LOD3": "bc7f421ce39e79c1dbf21c51144db9930ab5c0f3fa2550292c86fb445fcfa69b",
+	"LOD4": "bde52fbc49d7dbcba989656c0df1989189c0e292a0576fc5cf86a9994ca6ae06",
+	"LOD5": "064dacb7999f45e632f321f79eab185a9afdaeaad090e034bab92a5b34b39b5f",
+}
+
+var rc9Assets = map[string]string{
+	"LOD0": "15a31274e6c55820d70f96cc4cf85ff07236592cc0d3e55a93c4d74413626910",
+	"LOD1": "dbcdc7eb876cf8096d7adac4693a37263a130f24f6ad3c533ac0e5be24527c3f",
+	"LOD2": "069994a2344a5a4ebed3e87b6dd3719bfd480bde91ac02127b561108b86519c0",
+	"LOD3": "ff9748cca159c7ef69572148062f9030f1f9c603b294195273bb2623cc25d293",
+	"LOD4": "dff7f4483c8750f663111af5da1bb4aeb5742c0ac8766c9c6bb7b368e48b6a59",
+	"LOD5": "0a82daaf81be22907c8b33e0eede0eb5fbdab80c4ec6abafde0d430eae9f3b7c",
 }
 
 func fileSHA(path string) (string, error) {
@@ -115,9 +177,30 @@ func filesClosed() error {
 	return nil
 }
 
-func inspectAssets(base string) ([]string, error) {
+// A newer build may share Patch 2's complete data. Never accept a new
+// catalogue or a different build in the middle of a transaction.
+func checkBase(base, build string) error {
+	game := filepath.Dir(filepath.Dir(base))
+	if err := steamReady(game, build); err != nil {
+		return err
+	}
+	for _, dir := range []string{filepath.Dir(base), base} {
+		if err := exactDirectory(dir, false); err != nil {
+			return err
+		}
+	}
 	if err := requireSHA(filepath.Join(base, "catalog_base.bin"), catalogueSHA); err != nil {
-		return nil, fmt.Errorf("unsupported game catalogue: %w", err)
+		return fmt.Errorf("unsupported game catalogue. Check for an updated installer: %w", err)
+	}
+	if err := requireSHA(filepath.Join(base, "catalog_base.hash"), catalogueVersionSHA); err != nil {
+		return fmt.Errorf("unsupported game catalogue hash. Check for an updated installer: %w", err)
+	}
+	return nil
+}
+
+func inspectAssets(base, build string) ([]string, error) {
+	if err := checkBase(base, build); err != nil {
+		return nil, err
 	}
 	state := make([]string, len(meshAssets))
 	for i, a := range meshAssets {
@@ -125,49 +208,47 @@ func inspectAssets(base string) ([]string, error) {
 		if err != nil {
 			return nil, err
 		}
-		if h != a.native && h != a.modded && h != rc1Assets[a.level] && h != rc3Assets[a.level] && h != rc4Assets[a.level] {
+		if h != a.native && h != a.modded && h != v100Assets[a.level] && h != rc1Assets[a.level] && h != rc3Assets[a.level] && h != rc4Assets[a.level] && h != rc5Assets[a.level] && h != rc6Assets[a.level] && h != rc7Assets[a.level] && h != rc8Assets[a.level] && h != rc9Assets[a.level] {
 			return nil, fmt.Errorf("Unrecognized %s bundle, SHA-256 %s. Restore this file to the supported original before using this package.", a.level, h)
 		}
 		state[i] = h
+	}
+	if err := checkBase(base, build); err != nil {
+		return nil, err
 	}
 	return state, nil
 }
 
 func printStatus(state []string) {
-	n := 0
-	old := 0
-	prior := 0
-	continuity := 0
+	installed, original, predecessor := 0, 0, 0
 	for i, a := range meshAssets {
-		label := "Original"
-		if state[i] == a.modded {
+		label := "Earlier recognized release"
+		switch {
+		case state[i] == a.native:
+			label = "Original"
+			original++
+			if _, ok := v100Assets[a.level]; !ok {
+				predecessor++
+			}
+		case state[i] == a.modded:
 			label = "Installed"
-			n++
-		} else if state[i] == rc1Assets[a.level] {
-			label = "RC1 (upgrade available)"
-			old++
-		} else if state[i] == rc3Assets[a.level] {
-			label = "RC2/RC3 (upgrade available)"
-			prior++
-		} else if state[i] == rc4Assets[a.level] {
-			label = "RC4 (upgrade available)"
-			continuity++
+			installed++
+		case state[i] == v100Assets[a.level]:
+			label = "v1.0.0 (upgrade available)"
+			predecessor++
 		}
 		fmt.Printf("  %s   %s\n", a.level, label)
 	}
 	summary := "Mixed (recognized files)"
-	if n == 0 && old == 0 && prior == 0 && continuity == 0 {
-		summary = "Original"
-	} else if n == 0 && prior == 0 && continuity == 0 && old == len(rc1Assets) {
-		summary = "RC1 (upgrade available)"
-	} else if n == 0 && prior == len(meshAssets) {
-		summary = "RC2/RC3 (upgrade available)"
-	} else if n == 0 && continuity == len(meshAssets) {
-		summary = "RC4 (upgrade available)"
-	} else if n == len(meshAssets) {
+	switch {
+	case installed == len(meshAssets):
 		summary = "Installed"
+	case original == len(meshAssets):
+		summary = "Original"
+	case predecessor == len(meshAssets):
+		summary = "v1.0.0 (upgrade available)"
 	}
-	fmt.Printf("State: %s (%d of %d modded bundles)\n", summary, n, len(meshAssets))
+	fmt.Printf("State: %s (%d of %d modded bundles)\n", summary, installed, len(meshAssets))
 }
 
 func copyExact(src, dst string, mode os.FileMode) error {
@@ -202,11 +283,23 @@ func ensureBackup(src, dst, native, current string, install bool) error {
 	if !errors.Is(err, os.ErrNotExist) {
 		return fmt.Errorf("cannot use backup: %w", err)
 	}
-	if current != native {
-		return fmt.Errorf("verified native backup missing for %s; recover its original file from the same game build", filepath.Base(src))
-	}
-	if !install {
-		return nil
+	if current == native {
+		if !install {
+			return nil
+		}
+	} else {
+		// After a Steam update some files can remain modded. Import a
+		// legacy original only for a byte-identical Patch 2 stock file.
+		// The old Painter bundle is never a valid recovery source.
+		legacy := filepath.Join(filepath.Dir(filepath.Dir(dst)), "27088309")
+		name := filepath.Base(src)
+		if name == painterFilename || exactDirectory(legacy, false) != nil {
+			return fmt.Errorf("verified native backup missing for %s. Verify the game files in Steam", name)
+		}
+		src = filepath.Join(legacy, name)
+		if err := requireSHA(src, native); err != nil {
+			return fmt.Errorf("verified native backup missing or invalid for %s. Verify the game files in Steam: %w", name, err)
+		}
 	}
 	// A backup becomes visible only after it is complete and verified.
 	temp, err := os.CreateTemp(filepath.Dir(dst), ".backup-")
@@ -375,20 +468,16 @@ func applyPrepared(items []plannedAsset, check, validateResult func() error) err
 	return nil
 }
 
-func installOrRestore(game, base string, install bool) error {
+func installOrRestore(game, base, build string, install bool) error {
 	if err := filesClosed(); err != nil {
 		return err
 	}
-	if err := steamReady(game); err != nil {
-		return err
-	}
-	if _, err := inspectAssets(base); err != nil {
+	if _, err := inspectAssets(base, build); err != nil {
 		return err
 	}
 	root := filepath.Join(game, "FerrumReclamation-Backup")
-	// Native bundle bytes are unchanged on 27144697 (depot-verified).
-	// Reuse the original build-27088309 recovery directory, with per-file hash checks.
-	backup := filepath.Join(root, "27088309")
+	// Keep the old 27088309 recovery set untouched, including its Painter.
+	backup := filepath.Join(root, referenceBuild)
 	if err := exactDirectory(root, true); err != nil {
 		return err
 	}
@@ -406,7 +495,7 @@ func installOrRestore(game, base string, install bool) error {
 		return err
 	}
 	defer lock.Close()
-	state, err := inspectAssets(base)
+	state, err := inspectAssets(base, build)
 	if err != nil {
 		return err
 	}
@@ -415,7 +504,7 @@ func installOrRestore(game, base string, install bool) error {
 			return err
 		}
 	}
-	work := filepath.Join(base, ".ferrum-reclamation-27088309-work")
+	work := filepath.Join(base, ".ferrum-reclamation-27447005-v111-work")
 	if err := clearWorkspace(work); err != nil {
 		return err
 	}
@@ -437,21 +526,18 @@ func installOrRestore(game, base string, install bool) error {
 		if err := filesClosed(); err != nil {
 			return err
 		}
-		if _, err := findGameDir(game); err != nil {
-			return err
-		}
-		if err := steamReady(game); err != nil {
-			return err
-		}
-		return requireSHA(filepath.Join(base, "catalog_base.bin"), catalogueSHA)
+		return checkBase(base, build)
 	}
 	if err := check(); err != nil {
 		return err
 	}
 	var final []string
 	validate := func() error {
+		if err := filesClosed(); err != nil {
+			return err
+		}
 		var err error
-		final, err = inspectAssets(base)
+		final, err = inspectAssets(base, build)
 		if err != nil {
 			return err
 		}
@@ -508,15 +594,23 @@ func run(args []string) error {
 			return err
 		}
 	}
-	fmt.Printf("Dawn of War IV build 27144697\nGame: %s\n", game)
+	attrs, err := appState(game)
+	if err != nil {
+		return err
+	}
+	build := attrs["buildid"]
+	fmt.Printf("Dawn of War IV build %s\nGame: %s\n", build, game)
+	if build != referenceBuild {
+		fmt.Printf("Warning: newer Steam build. Gameplay untested. Checking for exact build %s data.\n", referenceBuild)
+	}
 	if action == "status" {
-		state, err := inspectAssets(base)
+		state, err := inspectAssets(base, build)
 		if err == nil {
 			printStatus(state)
 		}
 		return err
 	}
-	return installOrRestore(game, base, action == "install")
+	return installOrRestore(game, base, build, action == "install")
 }
 
 func main() {

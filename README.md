@@ -1,14 +1,6 @@
-# The Blessing of Iron v1.1.0 · Operation Ferrum Gorgon
+# The Blessing of Iron v1.1.1-rc1 · Gorgon Terminators
 
-> The flesh is weak.
-
-An unofficial Iron Hands cosmetic conversion for Warhammer 40,000: Dawn of War IV, developed by the brothers of Clan Raukaan command for all brothers of the Tenth. It brings bionic limbs, fitted weapon grips, and a consistent mechanical appearance to nine Space Marine unit families.
-
-**226 accepted mesh modifications · Dawn of War IV Steam build 27288060 · Cosmetic changes only**
-
-Operation Ferrum Gorgon converts the Storm Bolter, Assault Cannon, Heavy Flamer and Sergeant Terminators across all six levels of detail. The raised rear greaves, steel trim, white Iron Hand and collar finish carry through the conversion. The other 202 public mesh replacements retain their v1.0.0 appearance.
-
-[Download v1.1.0](https://github.com/beppenlin/the-blessing-of-iron/releases/tag/v1.1.0) · [SHA-256 checksum](https://github.com/beppenlin/the-blessing-of-iron/releases/download/v1.1.0/The-Blessing-of-Iron-v1.1.0-Build-27288060.zip.sha256) · [Installation and restoration](INSTALL.md)
+Patch 2 release candidate for Steam build 27447005. Later builds must match the same game data. See [installation and recovery](INSTALL.md) and [verification scope](RELEASE-NOTES.md).
 
 ## Supported units
 
@@ -21,22 +13,10 @@ Operation Ferrum Gorgon converts the Storm Bolter, Assault Cannon, Heavy Flamer 
 | Infiltrators | Bolt carbine, line and Sergeant |
 | Eliminators | Bolt Sniper and Las Fusil line and Sergeant, plus the Instigator Carbine Sergeant |
 | Bladeguard Veterans | Line and Sergeant, with the power sword or heavy bolt pistol and native storm shield |
-| Gorgon Terminator infantry | Storm Bolter, Sergeant, Heavy Flamer and Assault Cannon across LOD0–LOD5 |
+| Gorgon Terminator infantry | Complete Gorgon-inspired armour conversion for standard Storm Bolter, Sergeant, Heavy Flamer and Assault Cannon; all six LODs |
 | Standard Outriders | Line and Sergeant across LOD0–LOD5, with the native motorcycle and accepted handlebar and chainsword grips |
 
-Balance, gameplay rules, and native animations are unchanged. Your Army Painter scheme supplies the colours.
-
-## Install, check, or restore
-
-Close Dawn of War IV and allow Steam to finish any updates. Download the ZIP and its checksum, verify the ZIP, then extract the full archive. Keep `patches/` beside the installer.
-
-- **Windows x64:** open `FerrumReclamation-Windows.exe`.
-- **Linux / Proton x64:** run `bash Iron-Hands.sh` from the extracted folder.
-- Choose **1** to install or upgrade, **2** to check status, or **3** to restore the nine original Steam bundles. Keep the installer’s backup folder.
-
-The Linux x64 installer and the Windows x64 installer under Wine each passed 16 offline checks on build 27288060, including a direct v1.0.0 upgrade and exact stock restoration. The owner accepted the public ZIP in a single-player skirmish on Linux/Proton. All 24 Gorgon models passed offline verification. The game opened the LOD0, LOD3, LOD4 and LOD5 model bundles during the skirmish. Native Windows gameplay and multiplayer have not been verified.
-
-The ZIP contains stock-dependent patches, source for the shipping installer, and third-party software notices. Installation requires the supported Steam base files and can run offline.
+Balance, gameplay rules, and native animations are unchanged. Your Army Painter scheme supplies the colours. Gorgon models have integrated chapter iconography; automatic Terminator decal slots are suppressed to prevent stray projections. The mod does not ship a private paint scheme or alter your saved schemes.
 
 ## Ferrum Doctrine
 

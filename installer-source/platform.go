@@ -8,6 +8,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 )
 
@@ -76,14 +77,8 @@ func checkGame(dir string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if attrs["appid"] != "2272360" || !strings.EqualFold(attrs["installdir"], filepath.Base(path)) {
-		return "", errors.New("this folder does not match the Dawn of War IV Steam manifest")
-	}
-	if attrs["buildid"] != "27144697" {
-		return "", fmt.Errorf("Steam build %s is installed; this release supports build 27144697", attrs["buildid"])
-	}
-	if target := attrs["targetbuildid"]; target != "" && target != "0" && target != attrs["buildid"] {
-		return "", errors.New("Steam has a different build queued for this game")
+	if err := checkManifest(path, attrs); err != nil {
+		return "", err
 	}
 	if _, err = os.Stat(filepath.Join(path, "Addressables", "Base", "catalog_base.bin")); err != nil {
 		return "", err
@@ -125,12 +120,38 @@ func appState(path string) (map[string]string, error) {
 	return attrs, nil
 }
 
-func steamReady(game string) error {
+func checkManifest(path string, attrs map[string]string) error {
+	if attrs["appid"] != "2272360" || !strings.EqualFold(attrs["installdir"], filepath.Base(path)) {
+		return errors.New("this folder does not match the Dawn of War IV Steam manifest")
+	}
+	build := attrs["buildid"]
+	n, err := strconv.ParseUint(build, 10, 64)
+	minimum, minErr := strconv.ParseUint(referenceBuild, 10, 64)
+	if err != nil || minErr != nil || strconv.FormatUint(n, 10) != build || n < minimum {
+		return fmt.Errorf("invalid or older Steam build %q. This installer requires build %s or newer with identical data", build, referenceBuild)
+	}
+	if target := attrs["targetbuildid"]; target != "" && target != "0" && target != build {
+		return errors.New("Steam has a different build queued for this game")
+	}
+	return nil
+}
+
+func steamReady(game, build string) error {
+	real, err := filepath.EvalSymlinks(game)
+	if err != nil || real != game {
+		return errors.New("the selected Steam game folder changed")
+	}
 	attrs, err := appState(game)
 	if err != nil {
 		return err
 	}
-	if flags := attrs["stateflags"]; flags != "" && flags != "4" {
+	if err := checkManifest(game, attrs); err != nil {
+		return err
+	}
+	if attrs["buildid"] != build {
+		return errors.New("Steam build changed during this operation. Finish the update and retry")
+	}
+	if attrs["stateflags"] != "4" {
 		return errors.New("Steam is changing the game installation. Finish its update or verification, then retry")
 	}
 	for _, pair := range [][2]string{{"bytestodownload", "bytesdownloaded"}, {"bytestostage", "bytesstaged"}} {
